@@ -140,6 +140,16 @@ fence_set_one_per_context(struct fence_set *set)
 	set->n = out;
 }
 
+int
+dma_fence_dedup_array(struct dma_fence **fences, int num_fences)
+{
+	struct fence_set set = { fences, num_fences, num_fences };
+
+	fence_set_one_per_context(&set);
+
+	return (set.n);
+}
+
 struct dma_fence *
 __dma_fence_unwrap_merge(unsigned int num_fences, struct dma_fence **fences,
     struct dma_fence_unwrap *iter)

@@ -46,6 +46,8 @@ struct dma_fence *__dma_fence_unwrap_merge(unsigned int num_fences,
 					   struct dma_fence **fences,
 					   struct dma_fence_unwrap *cursors);
 
+int dma_fence_dedup_array(struct dma_fence **fences, int num_fences);
+
 #define dma_fence_unwrap_merge(...)					\
 	({								\
 		struct dma_fence *__f[] = { __VA_ARGS__ };		\
