@@ -238,10 +238,10 @@ sync_file_ioctl_fence_info(struct sync_file *sf, unsigned long arg)
 
 	for (i = 0; i < nfences; i++) {
 		strlcpy(fence_info[i].obj_name,
-		    fences[i]->ops->get_timeline_name(fences[i]),
+		    dma_fence_timeline_name(fences[i]),
 		    sizeof(fence_info[i].obj_name));
 		strlcpy(fence_info[i].driver_name,
-		    fences[i]->ops->get_driver_name(fences[i]),
+		    dma_fence_driver_name(fences[i]),
 		    sizeof(fence_info[i].driver_name));
 		fence_info[i].status = dma_fence_get_status(fences[i]);
 		while (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fences[i]->flags) &&
@@ -331,8 +331,8 @@ sync_file_get_name(struct sync_file *sf, char *buf, int len)
 		goto out;
 	}
 	snprintf(buf, len, "%s-%s%ju-%ju",
-	    sf->fence->ops->get_driver_name(sf->fence),
-	    sf->fence->ops->get_timeline_name(sf->fence),
+	    dma_fence_driver_name(sf->fence),
+	    dma_fence_timeline_name(sf->fence),
 	    (uintmax_t)sf->fence->context,
 	    (uintmax_t)sf->fence->seqno);
 out:
