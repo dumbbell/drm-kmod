@@ -323,6 +323,8 @@ sync_file_get_fence(int fd)
 char *
 sync_file_get_name(struct sync_file *sf, char *buf, int len)
 {
+	const char __rcu *timeline;
+	const char __rcu *driver;
 
 	if (sf == NULL || buf == NULL)
 		return (NULL);
@@ -330,11 +332,16 @@ sync_file_get_name(struct sync_file *sf, char *buf, int len)
 		strlcpy(buf, sf->user_name, len);
 		goto out;
 	}
+
+	rcu_read_lock();
+	driver = dma_fence_driver_name(sf->fence);
+	timeline = dma_fence_timeline_name(sf->fence);
 	snprintf(buf, len, "%s-%s%ju-%ju",
-	    dma_fence_driver_name(sf->fence),
-	    dma_fence_timeline_name(sf->fence),
+	    rcu_dereference(driver),
+	    rcu_dereference(timeline),
 	    (uintmax_t)sf->fence->context,
 	    (uintmax_t)sf->fence->seqno);
+	rcu_read_unlock();
 out:
 	return(buf);
 }
