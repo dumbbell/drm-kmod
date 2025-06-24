@@ -1727,7 +1727,11 @@ static inline bool amdgpu_acpi_is_s3_active(struct amdgpu_device *adev) { return
 #endif
 
 #if defined(CONFIG_DRM_AMD_ISP)
-int amdgpu_acpi_get_isp4_dev_hid(u8 (*hid)[ACPI_ID_LEN]);
+#ifdef __linux__
+int amdgpu_acpi_get_isp4_dev(struct acpi_device **dev);
+#elif defined(__FreeBSD__)
+int amdgpu_acpi_get_isp4_dev(struct device **dev);
+#endif
 #endif
 
 void amdgpu_register_gpu_instance(struct amdgpu_device *adev);
