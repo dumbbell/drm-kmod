@@ -155,6 +155,7 @@ SRCS+=	dvo_ch7017.c \
 	intel_fb.c \
 	intel_fb_bo.c \
 	intel_fb_pin.c \
+	intel_flipq.c \
 	intel_dvo.c \
 	intel_global_state.c \
 	intel_gmbus.c \
