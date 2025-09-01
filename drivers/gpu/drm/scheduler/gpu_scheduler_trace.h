@@ -78,6 +78,11 @@ trace_drm_sched_job_add_dep(struct drm_sched_job *sched_job, struct dma_fence *f
 	    fence->seqno);
 }
 
+static inline bool
+trace_drm_sched_job_unschedulable_enabled(void) {
+	return ((ktr_mask & KTR_DRM) != 0);
+}
+
 static inline void
 trace_drm_sched_job_unschedulable(struct drm_sched_job *sched_job, struct dma_fence *fence) {
 	CTR(KTR_DRM, "fence=%llu:%llu, id=%llu depends on unsignalled fence=%llu:%llu",
